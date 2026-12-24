@@ -1,0 +1,33 @@
+[package]
+name = "bea"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Read US regional income and GDP, plus the successive estimates of national GDP since 2002, from the Bureau of Economic Analysis in Rust."
+readme = "README.md"
+repository = "https://github.com/davidawad/bea-rs"
+categories = ["api-bindings"]
+publish = false
+
+[dependencies]
+calamine = "0.36"
+fastrand = "2"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+dbg_macro = "warn"
+todo = "warn"
+redundant_clone = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
